@@ -1,0 +1,105 @@
+body {
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(to bottom, #87CEEB, #E6E6FA);
+    font-family: Arial, sans-serif;
+}
+
+.game-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.controls {
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.pegs {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 300px;
+    margin-top: 50px;
+    perspective: 1000px;
+}
+
+.peg {
+    width: 200px;
+    height: 250px;
+    background: linear-gradient(to top, #8B4513, #A0522D);
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    border-radius: 5px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transform-style: preserve-3d;
+}
+
+.peg::before {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 250px;
+    background: #654321;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 5px;
+}
+
+.disk {
+    height: 25px;
+    border-radius: 5px;
+    margin: 2px 0;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.disk.selected {
+    transform: translateY(-20px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+}
+
+.warning {
+    color: red;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.warning.show {
+    opacity: 1;
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.victory {
+    color: green;
+    font-weight: bold;
+    font-size: 20px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.victory.show {
+    opacity: 1;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
